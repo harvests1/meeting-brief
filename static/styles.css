@@ -1,0 +1,368 @@
+:root {
+    --background: #f5f6fa;
+    --surface: #ffffff;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --text: #172033;
+    --muted: #697586;
+    --border: #e3e7ee;
+    --error: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1200px, 100% - 48px);
+    margin: 0 auto;
+}
+
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+}
+
+.intro {
+    padding: 48px 0 28px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.intro p {
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 48px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(23, 32, 51, 0.04);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+textarea {
+    width: 100%;
+    min-height: 320px;
+    padding: 16px;
+    resize: vertical;
+    background: #fafbfc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+}
+
+textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin: 6px 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.button-primary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: var(--primary);
+    color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.button-secondary {
+    padding: 8px 12px;
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.button-secondary:hover:not(:disabled) {
+    background: #f0efff;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.empty-state,
+.loading-state {
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+    gap: 12px;
+}
+
+.summary-section {
+    margin-bottom: 24px;
+}
+
+.summary-section p {
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+#taskList {
+    padding: 0;
+    list-style: none;
+}
+
+.task-card {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8f9fc;
+    overflow-wrap: anywhere;
+}
+
+.task-meta {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.error-message {
+    margin-bottom: 12px;
+    color: var(--error);
+    font-size: 14px;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .intro {
+        padding-top: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+    }
+}
+
+.summary-section {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.task-card {
+    border-left: 3px solid var(--primary);
+}
+
+.task-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+textarea[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.textarea-note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+#summaryText {
+    white-space: pre-wrap;
+}
+.meeting-date {
+    margin-bottom: 20px;
+}
+
+.meeting-date input {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    background: var(--surface);
+    font: inherit;
+}
+
+.meeting-date input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+:root {
+    --accent: #4f46e5;
+    --input-surface: #fafbfc;
+    --task-surface: #f8f9fc;
+    --secondary-hover: #f0efff;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #10141f;
+    --surface: #1b2230;
+    --text: #f1f5f9;
+    --muted: #a5b4c4;
+    --border: #354052;
+    --error: #f87171;
+    --accent: #a5b4fc;
+
+    --input-surface: #121824;
+    --task-surface: #252e3d;
+    --secondary-hover: #303a4f;
+}
+
+textarea {
+    background: var(--input-surface);
+}
+
+.task-card {
+    background: var(--task-surface);
+}
+
+.button-secondary {
+    background: var(--surface);
+    color: var(--accent);
+}
+
+.button-secondary:hover:not(:disabled) {
+    background: var(--secondary-hover);
+}
+
+button:focus-visible,
+textarea:focus,
+.meeting-date input:focus-visible {
+    outline-color: var(--accent);
+}
+
+.theme-button {
+    margin-left: auto;
+}
+
+.brand {
+    flex-wrap: wrap;
+}
