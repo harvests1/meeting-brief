@@ -140,7 +140,8 @@ def test_service_errors(
     [
         ("/", "text/html"),
         ("/static/styles.css", "text/css"),
-        ("/static/script.js", "javascript")
+        ("/static/script.js", "javascript"),
+        ("/static/favicon.svg", "image/svg+xml")
     ]
 )
 def test_frontend_files(path, content_type):
@@ -148,6 +149,8 @@ def test_frontend_files(path, content_type):
 
     assert response.status_code == 200
     assert content_type in response.headers["content-type"]
+    assert response.content
+
 @pytest.mark.parametrize(
     "error_type, expected_status",
     [
@@ -231,3 +234,10 @@ def test_calendar():
 
     assert "2026-12-21 — понедельник" in calendar
     assert "2026-12-25 — пятница" in calendar   
+
+def test_home_head():
+    response = client.head("/")
+
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert response.content == b""
