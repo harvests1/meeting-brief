@@ -58,12 +58,8 @@ def summarize_meeting(request: MeetingRequest):
             detail="Не удалось обработать ответ модели."
         )
 
-    except groq.APIError as error:
-        print("Groq error:", type(error).__name__)
-        print("Status code:", getattr(error, "status_code", None))
-        print("Error message:", str(error))
-
+    except groq.APIError:
         raise HTTPException(
             status_code=502,
             detail="Ошибка сервиса обработки текста."
-    )
+        )
